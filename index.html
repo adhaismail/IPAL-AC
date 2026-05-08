@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM Industrial — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+
+  <div class="login-wrapper">
+    <!-- Left panel: branding -->
+    <div class="brand-panel">
+      <div class="brand-panel__inner">
+        <div class="brand-logo">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="12" fill="url(#logoGrad)"/>
+            <path d="M10 28L18 16L24 22L30 14L34 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="18" r="3" fill="#00FFB2"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44">
+                <stop offset="0%" stop-color="#0F4C81"/>
+                <stop offset="100%" stop-color="#0A2540"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-name">SIM<strong>Industrial</strong></span>
+        </div>
+
+        <div class="brand-headline">
+          <h1>Sistem Monitoring<br/><span class="highlight">Industri Terpadu</span></h1>
+          <p>Platform manajemen operasional real-time untuk IPAL dan infrastruktur fasilitas.</p>
+        </div>
+
+        <div class="brand-stats">
+          <div class="stat">
+            <span class="stat__value">99.8%</span>
+            <span class="stat__label">Uptime System</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">24/7</span>
+            <span class="stat__label">Monitoring</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">ISO</span>
+            <span class="stat__label">Certified Process</span>
+          </div>
+        </div>
+
+        <div class="brand-modules">
+          <div class="module-badge">
+            <div class="module-badge__dot module-badge__dot--green"></div>
+            Monitoring IPAL Online
+          </div>
+          <div class="module-badge">
+            <div class="module-badge__dot module-badge__dot--blue"></div>
+            Maintenance AC Online
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel: login form -->
+    <div class="form-panel">
+      <div class="form-panel__inner">
+        <div class="form-header">
+          <p class="form-header__sub">Sistem Manajemen Industri</p>
+          <h2>Selamat Datang</h2>
+          <p class="form-header__desc">Masuk dengan NIK dan password Anda untuk mengakses dashboard.</p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="form-group" id="nikGroup">
+            <label for="nik">NIK Karyawan</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input type="text" id="nik" name="nik" placeholder="Masukkan NIK Anda" autocomplete="off" />
+            </div>
+            <span class="form-error" id="nikError"></span>
+          </div>
+
+          <div class="form-group" id="passGroup">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input type="password" id="password" name="password" placeholder="Masukkan password Anda" />
+              <button type="button" class="toggle-pass" onclick="togglePassword()">
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="form-error" id="passError"></span>
+          </div>
+
+          <div id="loginAlert" class="login-alert" style="display:none"></div>
+
+          <button type="submit" class="btn-login" id="loginBtn">
+            <span class="btn-login__text">Masuk ke Sistem</span>
+            <span class="btn-login__loader" style="display:none">
+              <span class="spinner"></span>
+              Memproses...
+            </span>
+          </button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="demo-accounts__title">Akun Demo</p>
+          <div class="demo-list">
+            <button class="demo-item" onclick="fillDemo('IPAL')">
+              <span class="demo-role demo-role--ipal">IPAL</span>
+              <span>NIK: 1001 | Pass: ipal123</span>
+            </button>
+            <button class="demo-item" onclick="fillDemo('AC')">
+              <span class="demo-role demo-role--ac">AC</span>
+              <span>NIK: 2001 | Pass: ac123</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="form-footer">© 2025 SIM Industrial · All rights reserved</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
